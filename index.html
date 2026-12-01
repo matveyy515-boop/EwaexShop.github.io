@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ewawx.Fun.Shop — быстрая и выгодная покупка звёзд Telegram. Оплата и доставка через Telegram." />
+  <title>Ewawx.Fun.Shop — звёзды Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фоновые свечения -->
+  <div class="bg-glow bg-glow--one"></div>
+  <div class="bg-glow bg-glow--two"></div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Ewawx.Fun.Shop — на главную">
+        <span class="logo__star">⭐</span>
+        <span class="logo__text">Ewawx<span>.Fun.Shop</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <button class="cart-button" id="cartButton" type="button" aria-label="Открыть корзину">
+        <span class="cart-button__icon">🛒</span>
+        <span class="cart-button__label">Корзина</span>
+        <span class="cart-button__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Герой -->
+    <section class="hero container">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        Доставка 24/7 · от 5 минут
+      </div>
+
+      <h1 class="hero__title">
+        Звёзды Telegram<br />
+        <span class="gradient-text">быстро и выгодно</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Пополняйте баланс, дарите подписки и подключайте премиум.
+        Выбирайте пакет — мы зачислим звёзды прямо на ваш аккаунт.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#catalog" class="btn btn--primary">Выбрать звёзды <span>→</span></a>
+        <a href="#how" class="btn btn--ghost">Как это работает</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat"><strong>12 000+</strong><span>довольных клиентов</span></div>
+        <div class="stat"><strong>~5 мин</strong><span>средняя доставка</span></div>
+        <div class="stat"><strong>4.9 / 5</strong><span>оценка покупок</span></div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="section container" id="catalog">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">Каталог</span>
+          <h2 class="section__title">Выберите пакет звёзд</h2>
+          <p class="section__desc">Чем больше пакет — тем выгоднее цена за звезду.</p>
+        </div>
+        <div class="section__hint">💎 Все пакеты с мгновенной доставкой</div>
+      </div>
+
+      <div class="products" id="productsGrid"></div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="section container" id="how">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">Просто</span>
+          <h2 class="section__title">Как это работает</h2>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">01</div>
+          <h3>Выберите пакет</h3>
+          <p>Добавьте нужное количество звёзд в корзину и укажите свой Telegram-логин.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <h3>Отправьте заказ</h3>
+          <p>Кнопка откроет чат с продавцом, где будет готовое сообщение с вашим заказом.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <h3>Получите звёзды</h3>
+          <p>После оплаты мы зачислим звёзды на ваш аккаунт — обычно в течение 5 минут.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вопросы -->
+    <section class="section container" id="faq">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title">Частые вопросы</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Как быстро придут звёзды?</summary>
+          <p>Обычно мы зачисляем звёзды в течение 5 минут после подтверждения оплаты. В редких случаях — до 30 минут.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Какие способы оплаты есть?</summary>
+          <p>Оплата обсуждается с продавцом в Telegram: перевод по карте, СБП или криптовалюта. Подробности — в чате.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Нужен ли доступ к моему аккаунту?</summary>
+          <p>Нет. Нам нужен только ваш Telegram-логин и подтверждение оплаты. Никаких паролей и кодов авторизации.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли вернуть деньги?</summary>
+          <p>Если звёзды не были зачислены по нашей вине — возвращаем полную стоимость. Подробности уточняйте в чате.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Контакты / CTA -->
+    <section class="section container">
+      <div class="cta-card">
+        <div class="cta-card__glow"></div>
+        <h2>Готовы пополнить баланс?</h2>
+        <p>Напишите нам в Telegram — ответим и поможем с выбором пакета.</p>
+        <a href="#" class="btn btn--primary" id="telegramLink">Написать в Telegram <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--small">
+        <span class="logo__star">⭐</span>
+        <span class="logo__text">Ewawx<span>.Fun.Shop</span></span>
+      </a>
+      <p>Ewawx.Fun.Shop — демо-витрина продажи звёзд Telegram. Не является официальным сервисом Telegram.</p>
+      <p class="footer__copy">© 2026 Ewawx.Fun.Shop</p>
+    </div>
+  </footer>
+
+  <!-- Корзина (боковая панель) -->
+  <div class="overlay" id="cartOverlay" hidden></div>
+  <aside class="cart" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+    <div class="cart__head">
+      <h2>Корзина</h2>
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot">
+      <div class="cart__total-row">
+        <span>Итого</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+      <button class="btn btn--primary btn--block" id="checkoutButton" type="button" disabled>
+        Оформить заказ
+      </button>
+      <p class="cart__note">Далее откроется чат Telegram с готовым заказом.</p>
+    </div>
+  </aside>
+
+  <!-- Модальное окно оформления -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal__close" id="closeModal" type="button" aria-label="Закрыть">✕</button>
+      <span class="eyebrow">Шаг 2 из 2</span>
+      <h2 id="modalTitle">Оформление заказа</h2>
+      <p class="modal__desc">Укажите ваш Telegram-логин — добавим его в сообщение продавцу.</p>
+
+      <div class="modal__summary" id="modalSummary"></div>
+
+      <label class="field">
+        <span>Ваш Telegram (@логин)</span>
+        <input type="text" id="usernameInput" placeholder="@username" autocomplete="off" />
+        <small id="usernameError" class="field__error"></small>
+      </label>
+
+      <button class="btn btn--primary btn--block" id="sendOrderButton" type="button">
+        Открыть чат и отправить заказ <span>→</span>
+      </button>
+      <p class="modal__note">Откроется чат с продавцом. Сообщение будет вставлено в поле ввода — просто нажмите «Отправить».</p>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
