@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ewawx.Fun.Shop — быстрая и выгодная покупка звёзд Telegram. Оплата и доставка через Telegram." />
+  <meta name="description" content="Ewawx.Fun.Shop — быстрая и выгодная покупка звёзд Telegram. Оплата картой, СБП или криптовалютой, доставка на аккаунт." />
   <title>Ewawx.Fun.Shop — звёзды Telegram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,7 @@
       <nav class="nav" aria-label="Основная навигация">
         <a href="#catalog">Каталог</a>
         <a href="#how">Как это работает</a>
+        <a href="#orders">Мои заказы</a>
         <a href="#faq">Вопросы</a>
       </nav>
 
@@ -99,12 +100,46 @@
         <div class="step">
           <div class="step__num">02</div>
           <h3>Отправьте заказ</h3>
-          <p>Кнопка откроет чат с продавцом, где будет готовое сообщение с вашим заказом.</p>
+          <p>Выберите способ оплаты — ЮKassa, криптовалюта или перевод. Заказ сразу появится в системе.</p>
         </div>
         <div class="step">
           <div class="step__num">03</div>
           <h3>Получите звёзды</h3>
           <p>После оплаты мы зачислим звёзды на ваш аккаунт — обычно в течение 5 минут.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мои заказы -->
+    <section class="section container" id="orders">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">Личный кабинет</span>
+          <h2 class="section__title">Мои заказы</h2>
+          <p class="section__desc">Статус открывается по ссылке из оформления. Заказы с этого устройства — справа.</p>
+        </div>
+      </div>
+
+      <div class="orders-layout">
+        <div class="orders-card">
+          <form id="orderForm" class="orders-form">
+            <label class="field">
+              <span>Номер заказа</span>
+              <input type="text" id="orderIdInput" placeholder="EW-A1B2C3" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Ваш Telegram (@логин)</span>
+              <input type="text" id="orderContactInput" placeholder="@username" autocomplete="off" />
+            </label>
+            <button class="btn btn--primary btn--block" type="submit">Проверить статус</button>
+          </form>
+          <div id="orderResult" class="orders-result"></div>
+        </div>
+
+        <div class="orders-card">
+          <h3>Заказы с этого устройства</h3>
+          <div id="localOrders" class="local-orders"></div>
+          <p class="orders__hint">История хранится только в вашем браузере.</p>
         </div>
       </div>
     </section>
@@ -125,7 +160,7 @@
         </details>
         <details class="faq-item">
           <summary>Какие способы оплаты есть?</summary>
-          <p>Оплата обсуждается с продавцом в Telegram: перевод по карте, СБП или криптовалюта. Подробности — в чате.</p>
+          <p>Карты и СБП через ЮKassa, криптовалюта (USDT) или перевод по карте/СБП с подтверждением вручную.</p>
         </details>
         <details class="faq-item">
           <summary>Нужен ли доступ к моему аккаунту?</summary>
@@ -156,7 +191,7 @@
         <span class="logo__star">⭐</span>
         <span class="logo__text">Ewawx<span>.Fun.Shop</span></span>
       </a>
-      <p>Ewawx.Fun.Shop — демо-витрина продажи звёзд Telegram. Не является официальным сервисом Telegram.</p>
+      <p>Ewawx.Fun.Shop — магазин звёзд Telegram. Не является официальным сервисом Telegram.</p>
       <p class="footer__copy">© 2026 Ewawx.Fun.Shop</p>
     </div>
   </footer>
@@ -177,7 +212,7 @@
       <button class="btn btn--primary btn--block" id="checkoutButton" type="button" disabled>
         Оформить заказ
       </button>
-      <p class="cart__note">Далее откроется чат Telegram с готовым заказом.</p>
+      <p class="cart__note">Выберите способ оплаты — карта, крипта или перевод.</p>
     </div>
   </aside>
 
@@ -188,7 +223,7 @@
       <button class="icon-btn modal__close" id="closeModal" type="button" aria-label="Закрыть">✕</button>
       <span class="eyebrow">Шаг 2 из 2</span>
       <h2 id="modalTitle">Оформление заказа</h2>
-      <p class="modal__desc">Укажите ваш Telegram-логин — добавим его в сообщение продавцу.</p>
+      <p class="modal__desc" id="modalDesc">Укажите ваш Telegram-логин и выберите способ оплаты.</p>
 
       <div class="modal__summary" id="modalSummary"></div>
 
@@ -198,16 +233,34 @@
         <small id="usernameError" class="field__error"></small>
       </label>
 
+      <div class="payment-methods" id="paymentMethods"></div>
+
       <button class="btn btn--primary btn--block" id="sendOrderButton" type="button">
-        Открыть чат и отправить заказ <span>→</span>
+        Перейти к оплате <span>→</span>
       </button>
-      <p class="modal__note">Откроется чат с продавцом. Сообщение будет вставлено в поле ввода — просто нажмите «Отправить».</p>
+      <p class="modal__note" id="modalNote">После оплаты откроется страница заказа — там будет статус и инструкция.</p>
+    </div>
+  </div>
+
+  <!-- Успешное создание заказа -->
+  <div class="modal" id="successModal" hidden>
+    <div class="modal__backdrop" id="successBackdrop"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <button class="icon-btn modal__close" id="successClose" type="button" aria-label="Закрыть">✕</button>
+      <div class="success-icon">✓</div>
+      <h2 id="successTitle">Заказ создан</h2>
+      <p class="modal__desc">Мы сохранили заказ. Номер заказа:</p>
+      <div class="success-id" id="successOrderId"></div>
+      <p class="modal__desc">Напишите продавцу в Telegram, чтобы оплатить и получить звёзды. Укажите номер заказа — так мы найдём его быстрее.</p>
+      <a href="#" class="btn btn--primary btn--block" id="successTelegram">Написать продавцу <span>→</span></a>
+      <a href="#orders" class="btn btn--ghost btn--block" id="successToOrders">Проверить статус позже</a>
     </div>
   </div>
 
   <!-- Уведомление -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
